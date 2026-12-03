@@ -7,14 +7,14 @@
 
   // ---- Content data (ported verbatim from the design) ----
   var recent = [
-    { img: '/art/p-economy.png',   kicker: 'U.S. Consumer Sentiment', title: 'Best Economy Ever',                       tag: 'Explainer · Main World', egg: 'The line only goes up if you crop it there.' },
-    { img: '/art/p-polling.png',   kicker: 'Actual Quote · Speaker',  title: 'The People Decide',                      tag: 'Reality · Main World',   egg: 'Count the men guarding the box. Now count the box.' },
-    { img: '/art/p-bills.png',     kicker: 'Follow the Money',        title: 'Bills In, Bills Out',                    tag: 'Explainer · Main World', egg: '$457.3M in, one orphan-drug exemption out. Sourced.' },
-    { img: '/art/p-socdem.png',    kicker: 'Communism, Explained',    title: 'It Was Social Democracy The Whole Time', tag: 'Explainer · Main World', egg: 'Rent freeze, free buses, child care. Read the fine print.' },
-    { img: '/art/p-gop-false.png', kicker: 'Dovebrain Foundation',    title: '86.7% Proven Completely False',          tag: 'Reality · Main World',   egg: '*these numbers are totally made up (so were theirs).' },
-    { img: '/art/p-home-week.png', kicker: 'At Home, Off Duty',       title: 'This Week On The Bandaged Dove',         tag: "A Dove’s Life",     egg: "Sunday’s chore is rest. It rarely gets done." },
-    { img: '/art/p-reflecting.png',kicker: 'The Story So Far',        title: 'The Reflecting Pool',                    tag: 'Realm of Triumph',       egg: 'Overpromised. Underdelivered. It reflects someone.' },
-    { img: '/art/p-demsoc.png',    kicker: 'Communism, Explained',    title: 'Democratic Socialism, Defined',          tag: 'Explainer · Main World', egg: 'The horizon, not the legislation.' }
+    { id: '7656113959312854286', img: '/art/p-economy.png',   kicker: 'U.S. Consumer Sentiment', title: 'Best Economy Ever',                       tag: 'Explainer · Main World', egg: 'The line only goes up if you crop it there.' },
+    { id: '7655726570329345293', img: '/art/p-polling.png',   kicker: 'Actual Quote · Speaker',  title: 'The People Decide',                      tag: 'Reality · Main World',   egg: 'Count the men guarding the box. Now count the box.' },
+    { id: '7655471401213775118', img: '/art/p-bills.png',     kicker: 'Follow the Money',        title: 'Bills In, Bills Out',                    tag: 'Explainer · Main World', egg: '$457.3M in, one orphan-drug exemption out. Sourced.' },
+    { id: 'p-socdem', img: '/art/p-socdem.png',    kicker: 'Communism, Explained',    title: 'It Was Social Democracy The Whole Time', tag: 'Explainer · Main World', egg: 'Rent freeze, free buses, child care. Read the fine print.' },
+    { id: '7656057218718027022', img: '/art/p-gop-false.png', kicker: 'Dovebrain Foundation',    title: '86.7% Proven Completely False',          tag: 'Reality · Main World',   egg: '*these numbers are totally made up (so were theirs).' },
+    { id: '7656432762550799629', img: '/art/p-home-week.png', kicker: 'At Home, Off Duty',       title: 'This Week On The Bandaged Dove',         tag: "A Dove’s Life",     egg: "Sunday’s chore is rest. It rarely gets done." },
+    { id: '7655681952342707469', img: '/art/p-reflecting.png',kicker: 'The Story So Far',        title: 'The Reflecting Pool',                    tag: 'Realm of Triumph',       egg: 'Overpromised. Underdelivered. It reflects someone.' },
+    { id: 'p-demsoc', img: '/art/p-demsoc.png',    kicker: 'Communism, Explained',    title: 'Democratic Socialism, Defined',          tag: 'Explainer · Main World', egg: 'The horizon, not the legislation.' }
   ];
 
   var skins = {
@@ -53,7 +53,7 @@
 
   // ---- Recent grids ----
   function cardA(r) {
-    return '<div class="bd-card" tabindex="0" style="display:flex;flex-direction:column;border:1.5px solid #1c1814;background:#E7DFCD;cursor:pointer;transition:transform .3s,box-shadow .3s;">'
+    return '<a class="bd-card" href="/comic/' + r.id + '/" style="display:flex;flex-direction:column;border:1.5px solid #1c1814;background:#E7DFCD;cursor:pointer;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s;">'
       + '<div style="position:relative;overflow:hidden;border-bottom:1.5px solid #1c1814;aspect-ratio:1024/1500;background:#000;">'
       + '<img src="' + r.img + '" alt="' + esc(r.title) + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">'
       + '<div class="bd-egg" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(28,24,20,0),rgba(28,24,20,.94));color:#ECE5D6;padding:30px 13px 13px;opacity:0;transition:opacity .35s;font-family:\'IBM Plex Mono\',monospace;font-size:10px;line-height:1.45;letter-spacing:.02em;"><span style="color:#e7a99c;">↳ </span>' + esc(r.egg) + '</div>'
@@ -62,17 +62,17 @@
       + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#A23B2E;">' + esc(r.kicker) + '</div>'
       + '<div style="font-family:\'Saira Condensed\',sans-serif;font-weight:600;text-transform:uppercase;font-size:18px;line-height:1.0;margin-top:7px;color:#1c1814;">' + esc(r.title) + '</div>'
       + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#9a8d75;margin-top:9px;">' + esc(r.tag) + '</div>'
-      + '</div></div>';
+      + '</div></a>';
   }
   function cardB(r) {
-    return '<div class="bd-card" tabindex="0" style="cursor:pointer;">'
+    return '<a class="bd-card" href="/comic/' + r.id + '/" style="display:block;cursor:pointer;text-decoration:none;color:inherit;">'
       + '<div class="bd-cardB-frame" style="position:relative;overflow:hidden;border:1.5px solid #1c1814;aspect-ratio:1024/1480;background:#000;box-shadow:8px 8px 0 rgba(28,24,20,.08);transition:box-shadow .3s,transform .3s;">'
       + '<img src="' + r.img + '" alt="' + esc(r.title) + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">'
       + '<div class="bd-egg" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(28,24,20,0),rgba(28,24,20,.94));color:#ECE5D6;padding:34px 14px 14px;opacity:0;transition:opacity .35s;font-family:\'IBM Plex Mono\',monospace;font-size:10px;line-height:1.45;"><span style="color:#e7a99c;">↳ </span>' + esc(r.egg) + '</div>'
       + '</div>'
       + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#A23B2E;margin-top:11px;">' + esc(r.kicker) + '</div>'
       + '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700;font-size:19px;line-height:1.04;margin-top:5px;color:#1c1814;">' + esc(r.title) + '</div>'
-      + '</div>';
+      + '</a>';
   }
   function renderGrids() {
     var ga = $('#recent-grid-a'); if (ga) ga.innerHTML = recent.map(cardA).join('');
