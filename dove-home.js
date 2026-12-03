@@ -7,6 +7,7 @@
 
   // ---- Content data (ported verbatim from the design) ----
   var recent = [
+    { id: 'common-use', img: '/comics/common-use.jpg', kicker: 'Supreme Court · Argued Dec. 2', title: 'Common Use', tag: 'Reality · Main World', egg: 'A second measure of prevalence was available.' },
     { id: '7656113959312854286', img: '/art/p-economy.png',   kicker: 'U.S. Consumer Sentiment', title: 'Best Economy Ever',                       tag: 'Explainer · Main World', egg: 'The line only goes up if you crop it there.' },
     { id: '7655726570329345293', img: '/art/p-polling.png',   kicker: 'Actual Quote · Speaker',  title: 'The People Decide',                      tag: 'Reality · Main World',   egg: 'Count the men guarding the box. Now count the box.' },
     { id: '7655471401213775118', img: '/art/p-bills.png',     kicker: 'Follow the Money',        title: 'Bills In, Bills Out',                    tag: 'Explainer · Main World', egg: '$457.3M in, one orphan-drug exemption out. Sourced.' },
