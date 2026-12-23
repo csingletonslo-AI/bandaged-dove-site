@@ -7,6 +7,10 @@
 
   // ---- Content data (ported verbatim from the design) ----
   var recent = [
+    {"id": "aint-it-great", "img": "/comics/aint-it-great-portrait.jpg", "kicker": "AI & Society", "title": "AIn't It Great", "tag": "Satire · Dramatization", "egg": "The Dove finally has a little time to itself."},
+    {"id": "family-resemblance", "img": "/comics/family-resemblance.png", "fit": "contain", "kicker": "All in the Family?", "title": "Family Resemblance", "tag": "AI & Society", "egg": "Family is a strong tendency, not a law."},
+    {"id": "the-view-from-nowhere", "img": "/comics/the-view-from-nowhere.png", "kicker": "Situated Knowledges", "title": "The View from Nowhere", "tag": "AI & Society", "egg": "The view from nowhere is held up by somebodies."},
+    {"id": "a-first-flicker-of-hope", "img": "/comics/a-first-flicker-of-hope.png", "kicker": "November Election", "title": "A First Flicker of Hope", "tag": "Satire · Dramatization", "egg": "A moment of cautious hope."},
     { id: 'common-use', img: '/comics/common-use.jpg', kicker: 'Supreme Court · Argued Dec. 2', title: 'Common Use', tag: 'Reality · Main World', egg: 'A second measure of prevalence was available.' },
     { id: '7656113959312854286', img: '/art/p-economy.png',   kicker: 'U.S. Consumer Sentiment', title: 'Best Economy Ever',                       tag: 'Explainer · Main World', egg: 'The line only goes up if you crop it there.' },
     { id: '7655726570329345293', img: '/art/p-polling.png',   kicker: 'Actual Quote · Speaker',  title: 'The People Decide',                      tag: 'Reality · Main World',   egg: 'Count the men guarding the box. Now count the box.' },
@@ -22,7 +26,7 @@
     main:     { kicker: 'Reality / Editorial', name: 'The Main World', sub: 'Fact-checked. Both-sides armor on.', body: 'The default reality — ink black, gauze off-white, peace blue. The serene official shell against which the other three worlds read as departures. The Dove on the real news, sourced before it bleeds. The explainer series lives here too.', img: '/art/p-gop-false.png', bg: '#ECE5D6', ink: '#1c1814', accent: '#3f5a70', font: "'Saira Condensed',sans-serif" },
     rot:      { kicker: "Engraving · The regime’s dream", name: 'Realm of Triumph', sub: "Where he imagines he’s the Hierophant.", body: 'A rendered 19th-century engraving — ornate, ceremonial, period serif. The Dove drops in as a tourist: Hawaiian shirt, neck-strap camera, a REALM OF REALITY passport, IV pole still attached. Reality as the regime would paint it.', img: '/art/p-reflecting.png', bg: '#d8c8a6', ink: '#3a2c16', accent: '#8a6a32', font: "'Playfair Display',serif" },
     domestic: { kicker: "A Dove’s Life · Disability, up close", name: "A Dove’s Life", sub: 'Two people, one disabled, getting through the day.', body: "The warmest, most intimate register. The bandage and the IV aren’t a wound that heals — they’re the permanent condition. The comedy is the coping kind: you laugh because you have to. Never pity, never a lesson.", img: '/art/p-home-sunday.png', bg: '#e8ddca', ink: '#3a2f24', accent: '#8a6f52', font: "'Saira Condensed',sans-serif" },
-    ai:       { kicker: 'AI risk · governance · alignment', name: 'AI Ethics', sub: 'The Dove on the machine question.', body: 'An on-stage witness to AI risk, governance, and alignment. Where a board names living people and pins a number to them, every figure is a real public statement — sourced before it bleeds.', img: '/comics/ai-odds-of-doom.jpg', bg: '#e6e8e6', ink: '#14170f', accent: '#2f6f76', font: "'Saira Condensed',sans-serif" },
+    ai:       { kicker: 'AI risk · governance · alignment', name: 'AI & Society', sub: 'The Dove on the machine question.', body: 'An on-stage witness to AI risk, governance, and alignment. Where a board names living people and pins a number to them, every figure is a real public statement — sourced before it bleeds.', img: '/comics/ai-odds-of-doom.jpg', bg: '#e6e8e6', ink: '#14170f', accent: '#2f6f76', font: "'Saira Condensed',sans-serif" },
     scored:   { kicker: 'Scored Pieces · Music', name: 'The Scored Pieces', sub: 'Original score. Picture cut to the track.', body: 'Short scored films, not static panels. An original score is generated, then the visuals are cut and synced to it. The buried-irony rule applies hardest here: the surface of the track must collide with the subtext of the images — never confirm it.', img: '/art/dove-standing.png', bg: '#15130f', ink: '#f1e9d8', accent: '#c8a24a', font: "'Bricolage Grotesque',sans-serif" }
   };
 
@@ -56,19 +60,19 @@
   function cardA(r) {
     return '<a class="bd-card" href="/comic/' + r.id + '/" style="display:flex;flex-direction:column;border:1.5px solid #1c1814;background:#E7DFCD;cursor:pointer;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s;">'
       + '<div style="position:relative;overflow:hidden;border-bottom:1.5px solid #1c1814;aspect-ratio:1024/1500;background:#000;">'
-      + '<img src="' + r.img + '" alt="' + esc(r.title) + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">'
+      + '<img src="' + r.img + '" alt="' + esc(r.title) + '" style="width:100%;height:100%;object-fit:' + (r.fit || 'cover') + ';object-position:' + (r.fit === 'contain' ? 'center' : 'top center') + ';display:block;">'
       + '<div class="bd-egg" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(28,24,20,0),rgba(28,24,20,.94));color:#ECE5D6;padding:30px 13px 13px;opacity:0;transition:opacity .35s;font-family:\'IBM Plex Mono\',monospace;font-size:10px;line-height:1.45;letter-spacing:.02em;"><span style="color:#e7a99c;">↳ </span>' + esc(r.egg) + '</div>'
       + '</div>'
       + '<div style="padding:12px 13px 15px;">'
       + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#A23B2E;">' + esc(r.kicker) + '</div>'
-      + '<div style="font-family:\'Saira Condensed\',sans-serif;font-weight:600;text-transform:uppercase;font-size:18px;line-height:1.0;margin-top:7px;color:#1c1814;">' + esc(r.title) + '</div>'
+      + '<div style="font-family:\'Saira Condensed\',sans-serif;font-weight:600;text-transform:' + (r.id === 'aint-it-great' ? 'none' : 'uppercase') + ';font-size:18px;line-height:1.0;margin-top:7px;color:#1c1814;">' + esc(r.title) + '</div>'
       + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#9a8d75;margin-top:9px;">' + esc(r.tag) + '</div>'
       + '</div></a>';
   }
   function cardB(r) {
     return '<a class="bd-card" href="/comic/' + r.id + '/" style="display:block;cursor:pointer;text-decoration:none;color:inherit;">'
       + '<div class="bd-cardB-frame" style="position:relative;overflow:hidden;border:1.5px solid #1c1814;aspect-ratio:1024/1480;background:#000;box-shadow:8px 8px 0 rgba(28,24,20,.08);transition:box-shadow .3s,transform .3s;">'
-      + '<img src="' + r.img + '" alt="' + esc(r.title) + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">'
+      + '<img src="' + r.img + '" alt="' + esc(r.title) + '" style="width:100%;height:100%;object-fit:' + (r.fit || 'cover') + ';object-position:' + (r.fit === 'contain' ? 'center' : 'top center') + ';display:block;">'
       + '<div class="bd-egg" style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(28,24,20,0),rgba(28,24,20,.94));color:#ECE5D6;padding:34px 14px 14px;opacity:0;transition:opacity .35s;font-family:\'IBM Plex Mono\',monospace;font-size:10px;line-height:1.45;"><span style="color:#e7a99c;">↳ </span>' + esc(r.egg) + '</div>'
       + '</div>'
       + '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#A23B2E;margin-top:11px;">' + esc(r.kicker) + '</div>'
