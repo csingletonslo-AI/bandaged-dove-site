@@ -10,7 +10,7 @@
     {"id": "aint-it-great", "img": "/comics/aint-it-great-portrait.jpg", "kicker": "AI & Society", "title": "AIn't It Great", "tag": "Satire · Dramatization", "egg": "The Dove finally has a little time to itself."},
     {"id": "family-resemblance", "img": "/comics/family-resemblance.png", "fit": "contain", "kicker": "All in the Family?", "title": "Family Resemblance", "tag": "AI & Society", "egg": "Family is a strong tendency, not a law."},
     {"id": "the-view-from-nowhere", "img": "/comics/the-view-from-nowhere.png", "kicker": "Situated Knowledges", "title": "The View from Nowhere", "tag": "AI & Society", "egg": "The view from nowhere is held up by somebodies."},
-    {"id": "whos-the-gorilla", "img": "/comics/whos-the-gorilla-dove.png", "fit": "contain", "kicker": "Stubbornly Different", "title": "Who's the Gorilla?", "tag": "AI & Society", "egg": "Who is observing whom?"},
+    {"id": "whos-the-gorilla", "img": "/comics/whos-the-gorilla-dove-9x16.png", "fit": "contain", "kicker": "Stubbornly Different", "title": "Who's the Gorilla?", "tag": "AI & Society", "egg": "Who is observing whom?"},
     {"id": "a-first-flicker-of-hope", "img": "/comics/a-first-flicker-of-hope.png", "kicker": "November Election", "title": "A First Flicker of Hope", "tag": "Satire · Dramatization", "egg": "A moment of cautious hope."},
     { id: 'common-use', img: '/comics/common-use.jpg', kicker: 'Supreme Court · Argued Dec. 2', title: 'Common Use', tag: 'Reality · Main World', egg: 'A second measure of prevalence was available.' },
     { id: '7656113959312854286', img: '/art/p-economy.png',   kicker: 'U.S. Consumer Sentiment', title: 'Best Economy Ever',                       tag: 'Explainer · Main World', egg: 'The line only goes up if you crop it there.' },
