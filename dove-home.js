@@ -8,7 +8,7 @@
   // ---- Content data (ported verbatim from the design) ----
   var recent = [
     {"id": "aint-it-great", "img": "/comics/aint-it-great-portrait.jpg", "kicker": "AI & Society", "title": "AIn't It Great", "tag": "Satire · Dramatization", "egg": "The Dove finally has a little time to itself."},
-    {"id": "family-resemblance", "img": "/comics/family-resemblance.png", "fit": "contain", "kicker": "All in the Family?", "title": "Family Resemblance", "tag": "AI & Society", "egg": "Family is a strong tendency, not a law."},
+    {"id": "family-resemblance", "img": "/comics/family-resemblance-9x16.png", "fit": "contain", "kicker": "All in the Family?", "title": "Family Resemblance", "tag": "AI & Society", "egg": "Family is a strong tendency, not a law."},
     {"id": "the-view-from-nowhere", "img": "/comics/the-view-from-nowhere.png", "kicker": "Situated Knowledges", "title": "The View from Nowhere", "tag": "AI & Society", "egg": "The view from nowhere is held up by somebodies."},
     {"id": "whos-the-gorilla", "img": "/comics/whos-the-gorilla-dove-9x16.png", "fit": "contain", "kicker": "Stubbornly Different", "title": "Who's the Gorilla?", "tag": "AI & Society", "egg": "Who is observing whom?"},
     {"id": "a-first-flicker-of-hope", "img": "/comics/a-first-flicker-of-hope.png", "kicker": "November Election", "title": "A First Flicker of Hope", "tag": "Satire · Dramatization", "egg": "A moment of cautious hope."},
